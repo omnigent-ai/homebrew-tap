@@ -1,0 +1,17 @@
+# Workflow actions are pinned to commit SHAs, so a change upstream cannot reach
+# the jobs here that can write to this repository. Dependabot proposes the
+# updates, grouped into one pull request a week.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    # Wait a week after a release before proposing it, so a bad release is
+    # usually caught upstream first.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
