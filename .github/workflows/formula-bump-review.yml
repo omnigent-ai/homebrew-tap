@@ -105,7 +105,7 @@ jobs:
           for id in $(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/jobs" --paginate --jq '.jobs[].id'); do
             name="$(gh api "repos/${GITHUB_REPOSITORY}/actions/jobs/${id}" --jq .name)"
             log="$(gh api "repos/${GITHUB_REPOSITORY}/actions/jobs/${id}/logs" 2>/dev/null || true)"
-            if printf '%s' "$log" | grep -qE "failed steps? ignored!"; then
+            if grep -qE "failed steps? ignored!" <<<"$log"; then
               problems="${problems}- ${name}: test-bot ignored a failed step, so its green tick is meaningless\n"
             fi
           done

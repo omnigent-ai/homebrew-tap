@@ -1,0 +1,41 @@
+name: publish on label
+
+# Keeps publishing a one-click action: when a maintainer adds the `pr-pull`
+# label to a pull request, this starts the `brew pr-pull` workflow for it,
+# pinned to the commit the pull request had when it was labelled.
+#
+# The label used to start `brew pr-pull` directly through `pull_request_target`,
+# which GitHub now blocks on public repositories by default. This workflow uses
+# the plain `pull_request` event instead and holds no `contents` write: all it
+# can do is ask for the privileged workflow, which always runs from `main`.
+#
+# Pull requests from forks get a read-only token on `pull_request`, so they are
+# skipped here. Publish those by running the `brew pr-pull` workflow by hand.
+
+on:
+  pull_request:
+    types:
+      - labeled
+
+permissions: {}
+
+jobs:
+  dispatch:
+    if: >-
+      github.event.label.name == 'pr-pull' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Start brew pr-pull
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          LABELLED_BY: ${{ github.event.sender.login }}
+        run: |
+          set -euo pipefail
+          gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f pull_request="$PULL_REQUEST" -f head_sha="$HEAD_SHA" -f committer="$LABELLED_BY"
+          echo "Started brew pr-pull for #${PULL_REQUEST} at ${HEAD_SHA}." | tee -a "$GITHUB_STEP_SUMMARY"
