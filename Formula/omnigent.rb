@@ -28,6 +28,12 @@ class Omnigent < Formula
   sha256 "adb5e0bf8d1e862f35898ee252bd22fae9dcfabf082e4bbd94c55fe7dbc14d2c"
   license "Apache-2.0"
 
+  bottle do
+    root_url "https://github.com/omnigent-ai/homebrew-tap/releases/download/omnigent-0.25.0"
+    sha256 cellar: :any, arm64_tahoe:   "18a4a38d104d64f6a367693c368342b9212fa9b5f468ff5061ee21cccb3657d9"
+    sha256 cellar: :any, arm64_sequoia: "9c516a229f92fa2ee683530e53b52d294661e29aa3f2ecb6cc427321ab390f73"
+  end
+
   # Most compiled extensions come from upstream wheels (see PREFER_WHEEL in
   # generate_formula.py). jiter, tiktoken and watchfiles still build here, because
   # their maturin wheels have no Mach-O install-name padding and Homebrew cannot
