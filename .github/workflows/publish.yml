@@ -1,13 +1,29 @@
 name: brew pr-pull
 
+# Publishes the bottles `brew test-bot` built for a formula pull request and
+# lands it. Adding the `pr-pull` label to a pull request from this repository
+# starts it (see publish-on-label.yml). It can also be started by hand:
+# Actions -> brew pr-pull -> Run workflow, or
+#   gh workflow run publish.yml -f pull_request=<number> -f head_sha=<sha>
+#
+# The label used to start it directly, through `pull_request_target`. GitHub
+# blocks that trigger on public repositories by default, and Homebrew's own tap
+# template dropped it for this dispatch. Passing the head SHA makes
+# `brew pr-pull` refuse to publish if the pull request changed afterwards.
+
 on:
-  pull_request_target:
-    types:
-      - labeled
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Pull request number
+        required: true
+      head_sha:
+        description: Expected pull request head commit SHA (optional)
+      committer:
+        description: GitHub username to commit the bottles as (default is whoever starts the run)
 
 jobs:
   pr-pull:
-    if: contains(github.event.pull_request.labels.*.name, 'pr-pull')
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -24,12 +40,23 @@ jobs:
 
       - name: Set up git
         uses: Homebrew/actions/git-user-config@main
+        with:
+          # A run started by the label comes from github-actions[bot]; keep the
+          # bottle commit under the maintainer who applied the label.
+          username: ${{ inputs.committer || github.actor }}
 
       - name: Pull bottles
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PULL_REQUEST: ${{ github.event.pull_request.number }}
-        run: brew pr-pull --debug --tap="$GITHUB_REPOSITORY" "$PULL_REQUEST"
+          HEAD_SHA: ${{ inputs.head_sha }}
+          PULL_REQUEST: ${{ inputs.pull_request }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$HEAD_SHA" ]]; then
+            brew pr-pull --debug --tap="$GITHUB_REPOSITORY" --head-sha="$HEAD_SHA" "$PULL_REQUEST"
+          else
+            brew pr-pull --debug --tap="$GITHUB_REPOSITORY" "$PULL_REQUEST"
+          fi
 
       - name: Push commits
         uses: Homebrew/actions/git-try-push@main
@@ -37,7 +64,14 @@ jobs:
           branch: main
 
       - name: Delete branch
-        if: github.event.pull_request.head.repo.fork == false
         env:
-          BRANCH: ${{ github.event.pull_request.head.ref }}
-        run: git push --delete origin "$BRANCH"
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PULL_REQUEST: ${{ inputs.pull_request }}
+        run: |
+          set -euo pipefail
+          # A manual run carries no pull request event, so look the branch up.
+          # A fork's branch is not ours to delete.
+          pr="$(gh pr view "$PULL_REQUEST" --repo "$GITHUB_REPOSITORY" --json headRefName,isCrossRepository)"
+          if [[ "$(jq -r .isCrossRepository <<<"$pr")" == "false" ]]; then
+            git push --delete origin "$(jq -r .headRefName <<<"$pr")"
+          fi
