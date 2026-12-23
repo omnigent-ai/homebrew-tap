@@ -24,8 +24,8 @@ class Omnigent < Formula
 
   desc "Meta-harness for AI agents"
   homepage "https://github.com/omnigent-ai/omnigent"
-  url "https://files.pythonhosted.org/packages/e1/d3/900a64ee21309ad5e614133b11d63d8319c3eea8ae55e031e6738857b52a/omnigent-0.26.0.tar.gz"
-  sha256 "422c1c81c91c009af215a4b76822a94615d286599b9be86a314d1b4e1e543ae4"
+  url "https://files.pythonhosted.org/packages/1e/c7/3f0c466c49badc65a814a1e759425f91640e7f569851a94add3b81b14290/omnigent-0.27.0.tar.gz"
+  sha256 "3e1550cbcc41fb76acec36846ce1cb56785f52956f29353f564f07b7f67a86d9"
   license "Apache-2.0"
 
   # Most compiled extensions come from upstream wheels (see PREFER_WHEEL in
@@ -89,28 +89,28 @@ class Omnigent < Formula
     sha256 "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
   end
   resource "claude-agent-sdk" do
-    url "https://files.pythonhosted.org/packages/bf/e6/fc8a05b986429db2b503590fc86bf8595d662ba145ae58f9edb8f7fd407a/claude_agent_sdk-0.2.190.tar.gz"
-    sha256 "1e703ec21e9d2890115dc07a002daff5068800fa6a86582293497d2e02b501c4"
+    url "https://files.pythonhosted.org/packages/4e/2c/1e55d0a68bf4e8310c9f9bc004bbe30fc319dd36f81903d115e6da71023c/claude_agent_sdk-0.2.195.tar.gz"
+    sha256 "207869bda03e5f9b8800202c963c108ff296b9c66de4fd7a960b22e8c5451934"
   end
   resource "click" do
     url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
     sha256 "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
   end
   resource "cursor-sdk" do
-    url "https://files.pythonhosted.org/packages/71/0d/c57693324fcf7a8ae578a5008157036130feccadea330e6dd8d580cb2f30/cursor_sdk-1.5.5.tar.gz"
-    sha256 "a95a32e6d7a8e85a26a0b6e6557bc9ef263a282c5d8c187e2eee1d4afc144d71"
+    url "https://files.pythonhosted.org/packages/73/a8/f403afc3dd2f5986de91d5e57e1378cbb2c2f80b79f74bb839a26884d14f/cursor_sdk-1.6.0.tar.gz"
+    sha256 "6e140aab3e924deb736cc19a8c1d2188667d8204e23aa3b319583d98fd242ab2"
   end
   resource "distro" do
     url "https://files.pythonhosted.org/packages/fc/f8/98eea607f65de6527f8a2e8885fc8015d3e6f5775df186e443e0964a11c3/distro-1.9.0.tar.gz"
     sha256 "2fa77c6fd8940f116ee1d6b94a2f90b13b5ea8d019b98bc8bafdcabcdd9bdbed"
   end
   resource "fastapi" do
-    url "https://files.pythonhosted.org/packages/a4/c9/de721ad29209ed50c8a364d119462c02ff49e53c9116f31586f2b8443766/fastapi-0.165.2.tar.gz"
-    sha256 "ffafd88c235d7b710f37f4192ad1cb66ec893ca58dc4af7df7d40914ea703f16"
+    url "https://files.pythonhosted.org/packages/de/dd/09a609d780b34e6d4350036f00422574139c3f242bba8436affae96d3f87/fastapi-0.168.1.tar.gz"
+    sha256 "d1fb01eb0cd91bb28f9363dd7b5f836e51d38df9d03361fe936d968354cb3d28"
   end
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
-    sha256 "91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f"
+    url "https://files.pythonhosted.org/packages/33/44/5d37914469482422d81588e1fa7b887f4ce7766bff6cae20fa3c954f306e/filelock-4.6.1.tar.gz"
+    sha256 "b72b07931ad7e6033dd8c056d539727a97ada691de0b78cdc4c6cdc917fcc5c0"
   end
   resource "frizbee" do
     url "https://files.pythonhosted.org/packages/79/08/c3155a7cc678fef7c3dbf40e2a35b8caa3dc7ee5bfaf06caf0b84932402b/frizbee-0.13.0.tar.gz"
@@ -161,8 +161,8 @@ class Omnigent < Formula
     sha256 "9b1ed0127459a66014aec3c56bebd93da3c1bc8bb6618c8082039a44889a755d"
   end
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
   resource "jaraco-classes" do
     url "https://files.pythonhosted.org/packages/06/c0/ed4a27bc5571b99e3cff68f8a9fa5b56ff7df1c2251cc715a652ddd26402/jaraco.classes-3.4.0.tar.gz"
@@ -235,12 +235,12 @@ class Omnigent < Formula
     sha256 "cbf08fd0af284dc69718b9b76a8e6203df624d70209ea511e4219d350c856f63"
   end
   resource "omnigent-client" do
-    url "https://files.pythonhosted.org/packages/45/e0/e4d80402e1fcbab034b9c195a3cd371c7bb942ef01515f5de9504c781722/omnigent_client-0.26.0.tar.gz"
-    sha256 "393f67e61d3ad9334cf28a24d1baadc686593529cff1b67939dd18883b06fd6e"
+    url "https://files.pythonhosted.org/packages/e1/72/b14c05425dea6609e770d438dd96292c1761fb954b582e919c815647d315/omnigent_client-0.27.0.tar.gz"
+    sha256 "5e18c5160f49344302b2f3877fde73825592777e136f2aa15b12f3c2c74e5880"
   end
   resource "omnigent-ui-sdk" do
-    url "https://files.pythonhosted.org/packages/2f/dc/def75f7006e9c42c78d84f28630d2fd93cc5ca0e6733e864ebe5f9a2c183/omnigent_ui_sdk-0.26.0.tar.gz"
-    sha256 "2fb2f69bd01b70f4be00dc104755eb68b09ae7f72bc5448bb7ec4daa6caa5ee4"
+    url "https://files.pythonhosted.org/packages/dc/3e/ac9501745017f7b3699da3bd4f0b6cba69b6b1647e8b7291452638bab49d/omnigent_ui_sdk-0.27.0.tar.gz"
+    sha256 "ef2a71697c97f700e666d9c63abbf4b1b1f35ad0d9ea564b880877cf9b2ed3be"
   end
   resource "openai" do
     url "https://files.pythonhosted.org/packages/49/f5/7c7cb955305cb41f7f3c5fd7e0e38bf6bbf2658468863d4b7b868a5cb8df/openai-2.44.0.tar.gz"
@@ -281,8 +281,8 @@ class Omnigent < Formula
     sha256 "9ec8a0ad96d5c56148b3f914aa79c1564c3fde5d2e6b876e7bc327e353cf8fa6"
   end
   resource "protobuf" do
-    url "https://files.pythonhosted.org/packages/32/72/98342feb672507c8f3a69e34b4fa8961f608edba5c1a48a6f47156d92cb5/protobuf-7.36.2-cp310-abi3-macosx_10_9_universal2.whl"
-    sha256 "cbc70b17ee27e28894c7fee8bb04be1abead49e936bc70eb60052531eee2079e"
+    url "https://files.pythonhosted.org/packages/53/e5/f82eb3a0ea14f7894eaa586320f3b62765365c2b49de1669836f2bc1f697/protobuf-7.37.0-cp310-abi3-macosx_10_9_universal2.whl"
+    sha256 "707d3e47a92fa0756dba406fef964afd19b43983dbeb95fda408c9915b78cd18"
   end
   resource "psutil" do
     url "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz"
@@ -322,12 +322,12 @@ class Omnigent < Formula
   end
   resource "pyyaml" do
     on_arm do
-      url "https://files.pythonhosted.org/packages/71/40/de4380acb2bcc733f502a7c8562b08f741890741dcaa8a7f018c87acc060/pyyaml-6.0.4-cp314-cp314-macosx_11_0_arm64.whl"
-      sha256 "7335809813ec838d9cd334b1744cda33deb141c9ef23a9c0df371c37980d3851"
+      url "https://files.pythonhosted.org/packages/66/ec/304dd51200232a60c94fcc654368a8fa3af2b28f026f340d0121e2b801cb/pyyaml-6.0.5-cp314-cp314-macosx_11_0_arm64.whl"
+      sha256 "cc7d000b00dad317f2a7498e5a1dad502aab02e1e174e6bd209e9c7b4eaece4b"
     end
     on_intel do
-      url "https://files.pythonhosted.org/packages/70/90/a2d37db959cb771389bb6171eff83905776e5aead12a985a5118a587d6eb/pyyaml-6.0.4-cp314-cp314-macosx_10_15_x86_64.whl"
-      sha256 "4a329472db6c8858ebd94f2214a54c8bff8f035a6cc7af1ab39cc1b33a5f0e56"
+      url "https://files.pythonhosted.org/packages/d9/ca/7b55fe3f6a599ad4cb76fab1c2222064cb5a8147de821551a46301a81043/pyyaml-6.0.5-cp314-cp314-macosx_10_15_x86_64.whl"
+      sha256 "3db641018e7a2de2f5c43c4130a9f6858ab7f1091c31bc9dab9fe8e5620ae39b"
     end
   end
   resource "referencing" do
@@ -335,8 +335,8 @@ class Omnigent < Formula
     sha256 "44aefc3142c5b842538163acb373e24cce6632bd54bdb01b21ad5863489f50d8"
   end
   resource "regex" do
-    url "https://files.pythonhosted.org/packages/07/7b/f4f836dfa530d626572ebaebd5d09acf6cac87b1feae2c135512cd056484/regex-2026.12.6-cp314-cp314-macosx_10_15_universal2.whl"
-    sha256 "949f4f9350ebd15b8481aa93472a2a2359d6a0fbb2b982fb79870ede0a769c2a"
+    url "https://files.pythonhosted.org/packages/7b/0a/d81abc4ad5d79ddeeec8ff2b2b80ba5e36261c06d2323f2fafad06d76ff8/regex-2026.12.10-cp314-cp314-macosx_10_15_universal2.whl"
+    sha256 "7f075a44481d540a4a91616dcacae82ae8d1c73b5e710f09ea5f3c1a5249f947"
   end
   resource "requests" do
     url "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz"
@@ -359,8 +359,8 @@ class Omnigent < Formula
     sha256 "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182"
   end
   resource "sse-starlette" do
-    url "https://files.pythonhosted.org/packages/12/c0/eb8c9eec5c0e29ce2a1c4d4654ddfb06c77b52b4db63ab40226198456be6/sse_starlette-3.7.1.tar.gz"
-    sha256 "9a8256e3e80a0fdc8d1dec14f2bb0b3f304c99f23a6d4d26c61ff50145761597"
+    url "https://files.pythonhosted.org/packages/e5/74/65d52700401033bd2a0f230f92d909c66e08057a8adbe910acf5ad77bce0/sse_starlette-4.0.1.tar.gz"
+    sha256 "9c17694696fc98f91a5bf2b358c9e2d6c9269e44ad452f4f8feb5c124dcc9e38"
   end
   resource "starlette" do
     url "https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz"
@@ -375,8 +375,8 @@ class Omnigent < Formula
     sha256 "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
   end
   resource "tqdm" do
-    url "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz"
-    sha256 "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
+    url "https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz"
+    sha256 "ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c"
   end
   resource "types-requests" do
     url "https://files.pythonhosted.org/packages/a6/15/63ec82f647272ae3df5124def156344ab8856d29d8c4931947f1f15c003b/types_requests-2.33.0.20261030.tar.gz"
@@ -395,16 +395,16 @@ class Omnigent < Formula
     sha256 "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"
   end
   resource "urllib3" do
-    url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    url "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+    sha256 "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
   end
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
-    sha256 "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440"
+    url "https://files.pythonhosted.org/packages/5d/3c/8c3871968aa2fd6ecbc8c446ac285bff7f370ffa2c7d0d83c92ef822e6d7/uvicorn-0.57.0.tar.gz"
+    sha256 "f5e31b22f98a13f276241bfc971f639e6fc97b7e34019d9056f99e9eeac3f276"
   end
   resource "uvloop" do
-    url "https://files.pythonhosted.org/packages/4e/a4/00e85345871c59c834a23c136c1771205856028ecc8ba940b3951178e59b/uvloop-0.23.0-cp314-cp314-macosx_10_15_universal2.whl"
-    sha256 "b90397a50ad6332ed3e459c648ac20d182cce24a557354363ad85fc9ea4a17cd"
+    url "https://files.pythonhosted.org/packages/5e/e7/e8595ddc8f1948f165ed13e84707a2eefd3e5bd5eb1ca882d89a2faf0de5/uvloop-0.24.0-cp314-cp314-macosx_10_15_universal2.whl"
+    sha256 "58531543394a336e0beff8aa9917b6b78050ffcac3b38a22226c30fd59333186"
   end
   resource "watchfiles" do
     url "https://files.pythonhosted.org/packages/b3/68/e6aa0b77d217b31f8f486ec0cdfe5e00e6e38dc0be657e7d85819b9faf0a/watchfiles-1.3.0.tar.gz"
